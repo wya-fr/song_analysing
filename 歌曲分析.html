@@ -1,51 +1,84 @@
-<!-- 這是一個使用 Tailwind CSS 和 JavaScript 建立的互動式網頁，用於分享兩首歌曲的影片與分析。 -->
+<!-- 這是一個使用 Tailwind CSS 和 JavaScript 建立的互動式網頁，用於分享三首歌曲的影片與分析。 -->
 <!-- 程式碼包含了響應式設計，確保在手機和電腦上都有良好的顯示效果。 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>音樂分享</title>
+    <title>互動式歌曲分軌編配分析</title>
     <!-- 引入 Tailwind CSS CDN，用於快速美化頁面 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            background-color: #05070f;
         }
         /* 隱藏原生拖曳時的虛線外框 */
         .dragging {
-            opacity: 0.5;
+            opacity: 0.4;
+            transform: scale(0.95);
         }
         .draggable-item {
             /* 添加過渡效果，讓拖曳更流暢 */
-            transition: all 0.3s ease;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .drop-zone.border-indigo-500 {
+        .drop-zone.dragover-active {
             /* 拖曳時的視覺效果 */
-            transform: scale(1.02);
+            border-color: #6366f1 !important;
+            background-color: rgba(99, 102, 241, 0.15) !important;
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
         }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800 p-4 sm:p-8">
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100 min-h-screen p-4 sm:p-8">
 
     <!-- 主要內容容器，置中並設定最大寬度 -->
-    <div class="container mx-auto max-w-4xl bg-white rounded-xl shadow-lg p-6 sm:p-10">
+    <div class="container mx-auto max-w-4xl bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-10 my-6">
         
         <!-- 頁面標題 -->
-        <h1 class="text-3xl sm:text-4xl font-bold text-center mb-10 text-gray-900">範例分析</h1>
+        <header class="text-center mb-12">
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-violet-400 to-pink-500">
+                互動式歌曲分軌編配分析
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
+                聆聽 YouTube 歌曲或點擊分軌，嘗試將各樂器標籤拖曳分類至其在編曲中扮演的角色區塊。
+            </p>
+        </header>
         
-        <!-- JADE - Elephant 區塊 -->
-        <div class="mb-12">
-            <div class="flex flex-col items-center">
-                <h2 class="text-2xl font-semibold mb-2 text-center">JADE - Elephant</h2>
-                <!-- 新增「分軌」超連結 -->
-                <a href="https://studio.moises.ai/player2/1fe43f30-e852-4213-a59a-9ffc762a1bb7/?context=spliter" target="_blank" class="text-blue-500 hover:text-blue-700 underline mb-4">分軌</a>
+        <!-- 歌曲 1: JADE - Elephant 區塊 -->
+        <section class="mb-16 border-b border-slate-800 pb-12">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #1</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">JADE - Elephant</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- 分軌超連結 -->
+                    <a href="https://studio.moises.ai/player2/1fe43f30-e852-4213-a59a-9ffc762a1bb7/?context=spliter" 
+                       target="_blank" 
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                        開啟 Moises 分軌
+                    </a>
+                    <!-- 重設按鈕 -->
+                    <button onclick="resetSong('JADE-Elephant')" 
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
+                        </svg>
+                        重設
+                    </button>
+                </div>
             </div>
-            <!-- 影片嵌入容器，使用 16:9 比例的響應式設計 -->
-            <div class="relative w-full overflow-hidden rounded-lg shadow-md" style="padding-top: 56.25%;">
+            
+            <!-- 影片嵌入 -->
+            <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
                 <iframe 
-                    class="absolute top-0 left-0 w-full h-full" 
+                    class="w-full h-full" 
                     src="https://www.youtube.com/embed/kbX4fNdilnQ" 
                     frameborder="0" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
@@ -53,145 +86,383 @@
                 ></iframe>
             </div>
 
-            <!-- JADE - Elephant 的歌曲組成區 -->
-            <div class="mt-8 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                <h3 class="text-xl font-semibold mb-4 text-center">JADE - Elephant 歌曲組成</h3>
+            <!-- 歌曲組成拖曳區 -->
+            <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-200">分軌樂器清單</h3>
+                    <p class="text-xs text-slate-500">點擊或拖曳標籤進行分類</p>
+                </div>
+                
                 <!-- 可拖曳的項目清單 -->
-                <div id="JADE-Elephant-items" class="flex flex-wrap justify-center gap-2 mb-6 p-4 border border-dashed border-gray-400 rounded-lg bg-white min-h-[60px]">
-                    <div draggable="true" id="JADE-Elephant-item-1" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">V</div>
-                    <div draggable="true" id="JADE-Elephant-item-2" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">EG1</div>
-                    <div draggable="true" id="JADE-Elephant-item-3" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">EG2</div>
-                    <div draggable="true" id="JADE-Elephant-item-4" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">AG</div>
-                    <div draggable="true" id="JADE-Elephant-item-5" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">B</div>
-                    <div draggable="true" id="JADE-Elephant-item-6" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">D</div>
-                    <div draggable="true" id="JADE-Elephant-item-7" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">Synth</div>
+                <div id="JADE-Elephant-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
+                    <div draggable="true" id="JADE-Elephant-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (人聲)</div>
+                    <div draggable="true" id="JADE-Elephant-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG1 (電吉他1)</div>
+                    <div draggable="true" id="JADE-Elephant-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG2 (電吉他2)</div>
+                    <div draggable="true" id="JADE-Elephant-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 shadow-[0_0_12px_rgba(234,179,8,0.05)] hover:bg-yellow-500/20">AG (木吉他)</div>
+                    <div draggable="true" id="JADE-Elephant-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">B (貝斯)</div>
+                    <div draggable="true" id="JADE-Elephant-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">D (爵士鼓)</div>
+                    <div draggable="true" id="JADE-Elephant-item-7" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Synth (合成器)</div>
                 </div>
-                <!-- 拖曳目標（Tier List） -->
+                
+                <!-- 拖曳目標區（編配角色） -->
                 <div class="space-y-4">
-                    <div id="JADE-Elephant-tier-lead" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">lead</span>
+                    <div id="JADE-Elephant-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
                     </div>
-                    <div id="JADE-Elephant-tier-rhythm" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">rhythm</span>
+                    <div id="JADE-Elephant-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
                     </div>
-                    <div id="JADE-Elephant-tier-foundation" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">foundation</span>
+                    <div id="JADE-Elephant-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
                     </div>
-                    <div id="JADE-Elephant-tier-fill" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">fill</span>
+                    <div id="JADE-Elephant-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
                     </div>
-                    <div id="JADE-Elephant-tier-pad" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">pad</span>
+                    <div id="JADE-Elephant-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
+                    </div>
+                </div>
+
+                <!-- 參考解析按鈕與區塊 -->
+                <div class="mt-6">
+                    <button onclick="toggleAnswers('answers-jade')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
+                        顯示/隱藏 JADE - Elephant 參考編配答案與解析
+                    </button>
+                    <div id="answers-jade" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
+                        <p><strong class="text-slate-200">【參考答案說明】</strong></p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong class="text-rose-400">lead</strong>: V (人聲是絕對核心)，EG2 (主奏吉他在吉他 Solo 及副歌前大段的主旋律彈奏中也扮演 Lead 角色)。</li>
+                            <li><strong class="text-amber-400">rhythm</strong>: EG1 (電吉他1刷扣與分解和弦)、AG (木吉他做為基底的木吉他刷弦推進節奏)。</li>
+                            <li><strong class="text-sky-400">foundation</strong>: B (貝斯) 與 D (爵士鼓) 組成強烈的油漬搖滾大底，支撐整首歌骨架。</li>
+                            <li><strong class="text-emerald-400">fill</strong>: EG2 (許多電吉他過門 Licks)、Synth (合成器一些點綴音效)。</li>
+                            <li><strong class="text-violet-400">pad</strong>: Synth (在 Verse 及 Chorus 中長音鋪底，堆疊空間氛圍)。</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- 盧廣仲 - 再見勾勾 區塊 -->
-        <div class="mb-12">
-            <div class="flex flex-col items-center">
-                <h2 class="text-2xl font-semibold mb-2 text-center">盧廣仲 - 再見勾勾</h2>
-                <!-- 新增「分軌」超連結 -->
-                <a href="https://studio.moises.ai/player2/d8eee944-ba1d-41f9-a025-4c6ab5f47364/?context=spliter" target="_blank" class="text-blue-500 hover:text-blue-700 underline mb-4">分軌</a>
+        <!-- 歌曲 2: 盧廣仲 - 再見勾勾 區塊 -->
+        <section class="mb-16 border-b border-slate-800 pb-12">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #2</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">盧廣仲 - 再見勾勾</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- 分軌超連結 -->
+                    <a href="https://studio.moises.ai/player2/d8eee944-ba1d-41f9-a025-4c6ab5f47364/?context=splitter" 
+                       target="_blank" 
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                        開啟 Moises 分軌
+                    </a>
+                    <!-- 重設按鈕 -->
+                    <button onclick="resetSong('Crowd-Lu')" 
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
+                        </svg>
+                        重設
+                    </button>
+                </div>
             </div>
-            <!-- 影片嵌入容器，使用 16:9 比例的響應式設計 -->
-            <div class="relative w-full overflow-hidden rounded-lg shadow-md" style="padding-top: 56.25%;">
+            
+            <!-- 影片嵌入 -->
+            <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
                 <iframe 
-                    class="absolute top-0 left-0 w-full h-full" 
+                    class="w-full h-full" 
                     src="https://www.youtube.com/embed/58EaveQ5Xig" 
                     frameborder="0" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                     allowfullscreen
                 ></iframe>
             </div>
-            
-            <!-- 盧廣仲 - 再見勾勾 的歌曲組成區 -->
-            <div class="mt-8 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                <h3 class="text-xl font-semibold mb-4 text-center">盧廣仲 - 再見勾勾 歌曲組成</h3>
-                <!-- 可拖曳的項目清單 -->
-                <div id="Crowd-Lu-items" class="flex flex-wrap justify-center gap-2 mb-6 p-4 border border-dashed border-gray-400 rounded-lg bg-white min-h-[60px]">
-                    <div draggable="true" id="Crowd-Lu-item-1" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">V</div>
-                    <div draggable="true" id="Crowd-Lu-item-2" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">EG1</div>
-                    <div draggable="true" id="Crowd-Lu-item-3" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">EG2</div>
-                    <div draggable="true" id="Crowd-Lu-item-4" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">AG</div>
-                    <div draggable="true" id="Crowd-Lu-item-5" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">B</div>
-                    <div draggable="true" id="Crowd-Lu-item-6" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">D</div>
-                    <div draggable="true" id="Crowd-Lu-item-7" class="draggable-item bg-gray-300 text-gray-800 px-4 py-2 rounded-full cursor-grab active:cursor-grabbing">Synth</div>
+
+            <!-- 歌曲組成拖曳區 -->
+            <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-200">分軌樂器清單</h3>
+                    <p class="text-xs text-slate-500">點擊或拖曳標籤進行分類</p>
                 </div>
-                <!-- 拖曳目標（Tier List） -->
+                
+                <!-- 可拖曳的項目清單 -->
+                <div id="Crowd-Lu-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
+                    <div draggable="true" id="Crowd-Lu-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (人聲)</div>
+                    <div draggable="true" id="Crowd-Lu-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG1 (電吉他1)</div>
+                    <div draggable="true" id="Crowd-Lu-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG2 (電吉他2)</div>
+                    <div draggable="true" id="Crowd-Lu-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 shadow-[0_0_12px_rgba(234,179,8,0.05)] hover:bg-yellow-500/20">AG (木吉他)</div>
+                    <div draggable="true" id="Crowd-Lu-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">B (貝斯)</div>
+                    <div draggable="true" id="Crowd-Lu-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">D (爵士鼓)</div>
+                    <div draggable="true" id="Crowd-Lu-item-7" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Synth (合成管樂/鍵盤)</div>
+                </div>
+                
+                <!-- 拖曳目標區（編配角色） -->
                 <div class="space-y-4">
-                    <div id="Crowd-Lu-tier-lead" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">lead</span>
+                    <div id="Crowd-Lu-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
                     </div>
-                    <div id="Crowd-Lu-tier-rhythm" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">rhythm</span>
+                    <div id="Crowd-Lu-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
                     </div>
-                    <div id="Crowd-Lu-tier-foundation" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">foundation</span>
+                    <div id="Crowd-Lu-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
                     </div>
-                    <div id="Crowd-Lu-tier-fill" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">fill</span>
+                    <div id="Crowd-Lu-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
                     </div>
-                    <div id="Crowd-Lu-tier-pad" class="drop-zone bg-gray-200 p-4 rounded-lg border border-gray-300 flex items-center flex-wrap gap-2 min-h-[60px]">
-                        <span class="font-bold text-blue-900 mr-2">pad</span>
+                    <div id="Crowd-Lu-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
+                    </div>
+                </div>
+
+                <!-- 參考解析按鈕與區塊 -->
+                <div class="mt-6">
+                    <button onclick="toggleAnswers('answers-crowd')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
+                        顯示/隱藏 盧廣仲 - 再見勾勾 參考編配答案與解析
+                    </button>
+                    <div id="answers-crowd" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
+                        <p><strong class="text-slate-200">【參考答案說明】</strong></p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong class="text-rose-400">lead</strong>: V (盧廣仲標誌性的高亢唱腔)，Synth (合成器模仿的管樂團 Brass 旋律線在間奏、副歌極具 Lead 主導性)。</li>
+                            <li><strong class="text-amber-400">rhythm</strong>: EG1 (充滿 Funky 的切分音電吉他節奏刷弦)，AG (木吉他在背景加強民謠和弦行進)。</li>
+                            <li><strong class="text-sky-400">foundation</strong>: B (極度動態的 Slap Bass 貝斯彈奏) 與 D (Disco 輕快舞曲大鼓與鈸節奏)，這首歌的律動核心！</li>
+                            <li><strong class="text-emerald-400">fill</strong>: EG2 (吉他的一些滑音裝飾與反拍小過門)，Synth (管樂點綴的快速短句)。</li>
+                            <li><strong class="text-violet-400">pad</strong>: Synth (間奏或背景中溫暖的鍵盤風琴音色鋪底)。</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </div>
-        
+        </section>
+
+        <!-- 歌曲 3: ØZI - FINAL FINAL FINAL 區塊 -->
+        <section class="mb-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #3</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">ØZI - FINAL FINAL FINAL (feat. The Crane, Gummy B)</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- 分軌超連結 (無專屬分軌時鏈接至 Moises 官網) -->
+                    <a href="https://studio.moises.ai/" 
+                       target="_blank" 
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                        自行上傳 Moises 分軌
+                    </a>
+                    <!-- 重設按鈕 -->
+                    <button onclick="resetSong('OZI-Final')" 
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
+                        </svg>
+                        重設
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 影片嵌入 -->
+            <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
+                <iframe 
+                    class="w-full h-full" 
+                    src="https://www.youtube.com/embed/KxJEDUUDpG8" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                ></iframe>
+            </div>
+
+            <!-- 歌曲組成拖曳區 -->
+            <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-200">分軌樂器清單</h3>
+                    <p class="text-xs text-slate-500">點擊或拖曳標籤進行分類</p>
+                </div>
+                
+                <!-- 可拖曳的項目清單 -->
+                <div id="OZI-Final-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
+                    <div draggable="true" id="OZI-Final-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (三人口白人聲)</div>
+                    <div draggable="true" id="OZI-Final-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG (電吉他乾音和弦)</div>
+                    <div draggable="true" id="OZI-Final-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">B (808 / 合成貝斯)</div>
+                    <div draggable="true" id="OZI-Final-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">D (Hip-hop 節奏/鼓組)</div>
+                    <div draggable="true" id="OZI-Final-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Synth (復古鍵盤音色/Synth)</div>
+                    <div draggable="true" id="OZI-Final-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 shadow-[0_0_12px_rgba(217,70,239,0.05)] hover:bg-fuchsia-500/20">Sample (吟唱咒語取樣)</div>
+                </div>
+                
+                <!-- 拖曳目標區（編配角色） -->
+                <div class="space-y-4">
+                    <div id="OZI-Final-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
+                    </div>
+                    <div id="OZI-Final-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
+                    </div>
+                    <div id="OZI-Final-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
+                    </div>
+                    <div id="OZI-Final-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
+                    </div>
+                    <div id="OZI-Final-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
+                    </div>
+                </div>
+
+                <!-- 參考解析按鈕與區塊 -->
+                <div class="mt-6">
+                    <button onclick="toggleAnswers('answers-ozi')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
+                        顯示/隱藏 ØZI - FINAL FINAL FINAL 參考編配答案與解析
+                    </button>
+                    <div id="answers-ozi" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
+                        <p><strong class="text-slate-200">【參考答案說明】</strong></p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong class="text-rose-400">lead</strong>: V (ØZI, The Crane, Gummy B 三人的饒唱與口白是旋律主角)。</li>
+                            <li><strong class="text-amber-400">rhythm</strong>: EG (全曲骨幹的乾音電吉他 Loop，貫穿整首歌的節奏)。</li>
+                            <li><strong class="text-sky-400">foundation</strong>: B (極低頻的 808/Synth Bass) 與 D (Lo-fi 嘻哈電子鼓節奏)，構築了 R&B 的搖擺根基。</li>
+                            <li><strong class="text-emerald-400">fill</strong>: Sample (副歌或銜接段落隨機出現的「吟唱咒語取樣」做為勾耳的點綴/Hook)。</li>
+                            <li><strong class="text-violet-400">pad</strong>: Synth (在副歌與橋段堆疊鋪墊的 Lofi 復古合成器長音，增添空間厚度)。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
 
+    <!-- 頁腳資訊 -->
+    <footer class="text-center text-xs text-slate-600 pb-8">
+        © 2026 互動式歌曲分軌編配分析工具
+    </footer>
+
     <script>
-        // JavaScript 程式碼用於處理拖曳功能
+        // 記錄初始樂器標籤以便「重設」使用
+        const initialStates = {};
+
         document.addEventListener('DOMContentLoaded', () => {
-            // 選擇所有的可拖曳項目
+            // 獲取所有初始樂器清單容器的 ID
+            const listContainers = ['JADE-Elephant-items', 'Crowd-Lu-items', 'OZI-Final-items'];
+            
+            listContainers.forEach(containerId => {
+                const container = document.getElementById(containerId);
+                if (container) {
+                    // 備份初始的 HTML
+                    initialStates[containerId] = container.innerHTML;
+                }
+            });
+
+            // 初始化拖曳事件監聽器
+            initDragAndDrop();
+        });
+
+        // 綁定/重新綁定拖曳功能
+        function initDragAndDrop() {
             const draggableItems = document.querySelectorAll('.draggable-item');
-            // 選擇所有的拖曳目標區和初始項目清單
-            const dropZones = document.querySelectorAll('.drop-zone, [id$="-items"]');
+            const dropZones = document.querySelectorAll('.drop-zone');
             
             let draggedItem = null;
 
-            // 遍歷所有可拖曳項目，並為其添加事件監聽器
             draggableItems.forEach(item => {
+                // 移除舊的監聽器防止重複綁定
+                item.replaceWith(item.cloneNode(true));
+            });
+
+            // 重新選取克隆後的元素
+            const newDraggableItems = document.querySelectorAll('.draggable-item');
+            newDraggableItems.forEach(item => {
                 item.addEventListener('dragstart', (e) => {
                     draggedItem = e.target;
-                    // 當拖曳開始時，將元素的 ID 設定為拖曳資料
                     e.dataTransfer.setData('text/plain', e.target.id);
-                    // 為拖曳中的元素添加 CSS 類別，改變透明度
                     e.target.classList.add('dragging');
                 });
 
                 item.addEventListener('dragend', (e) => {
-                    // 當拖曳結束時，移除 CSS 類別
                     e.target.classList.remove('dragging');
                     draggedItem = null;
                 });
+
+                // 新增點擊分類功能（點擊就順序移入下一個區塊，對觸控/手機版極其友善）
+                item.addEventListener('click', (e) => {
+                    handleItemClick(e.target);
+                });
             });
 
-            // 遍歷所有拖曳目標區，並為其添加事件監聽器
             dropZones.forEach(zone => {
-                // 當拖曳元素進入目標區時
                 zone.addEventListener('dragover', (e) => {
-                    e.preventDefault(); // 阻止瀏覽器預設行為，允許拖曳
-                    zone.classList.add('border-indigo-500');
+                    e.preventDefault();
+                    zone.classList.add('dragover-active');
                 });
 
-                // 當拖曳元素離開目標區時
-                zone.addEventListener('dragleave', (e) => {
-                    zone.classList.remove('border-indigo-500');
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('dragover-active');
                 });
 
-                // 當拖曳元素在目標區內放下時
                 zone.addEventListener('drop', (e) => {
-                    e.preventDefault(); // 阻止瀏覽器預設行為
-                    zone.classList.remove('border-indigo-500');
+                    e.preventDefault();
+                    zone.classList.remove('dragover-active');
                     if (draggedItem) {
-                        zone.appendChild(draggedItem);
+                        // 確保只能放入相同歌曲的區域
+                        const songPrefix = draggedItem.id.split('-item')[0];
+                        if (zone.id.startsWith(songPrefix)) {
+                            zone.appendChild(draggedItem);
+                        }
                     }
                 });
             });
-        });
-    </script>
+        }
 
+        // 點擊事件處理（如果使用者在手機端不方便拖曳，可以用點擊快速移動）
+        function handleItemClick(item) {
+            const parent = item.parentElement;
+            const songPrefix = item.id.split('-item')[0];
+            
+            if (parent.id.endsWith('-items')) {
+                // 如果在初始欄，點擊後放入第一個分類欄 (lead)
+                const targetZone = document.getElementById(`${songPrefix}-tier-lead`);
+                if (targetZone) targetZone.appendChild(item);
+            } else if (parent.id.includes('-tier-')) {
+                // 如果在分類欄，點擊後回到初始欄
+                const targetList = document.getElementById(`${songPrefix}-items`);
+                if (targetList) targetList.appendChild(item);
+            }
+        }
+
+        // 重設單首歌曲的所有標籤
+        function resetSong(songId) {
+            const itemsContainer = document.getElementById(`${songId}-items`);
+            if (itemsContainer && initialStates[`${songId}-items`]) {
+                // 還原初始 HTML
+                itemsContainer.innerHTML = initialStates[`${songId}-items`];
+                
+                // 清空該歌曲所有分類欄 (Tiers)
+                const tiers = ['lead', 'rhythm', 'foundation', 'fill', 'pad'];
+                tiers.forEach(tier => {
+                    const zone = document.getElementById(`${songId}-tier-${tier}`);
+                    if (zone) {
+                        // 保留分類名稱的 span，刪除其他樂器標籤元素
+                        const labelSpan = zone.querySelector('span');
+                        zone.innerHTML = '';
+                        if (labelSpan) {
+                            zone.appendChild(labelSpan);
+                        }
+                    }
+                });
+                
+                // 重新綁定事件監聽器
+                initDragAndDrop();
+            }
+        }
+
+        // 顯示/隱藏解析答案
+        function toggleAnswers(answerId) {
+            const block = document.getElementById(answerId);
+            if (block) {
+                block.classList.toggle('hidden');
+            }
+        }
+    </script>
 </body>
 </html>
