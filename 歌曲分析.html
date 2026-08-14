@@ -47,215 +47,25 @@
             </p>
         </header>
         
-        <!-- 歌曲 1: JADE - Elephant 區塊 -->
+        <!-- 歌曲 1: 附中樂研23屆 - 癌 區塊 -->
         <section class="mb-16 border-b border-slate-800 pb-12">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
                 <div>
                     <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #1</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white">JADE - Elephant</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">附中樂研23屆 - 癌</h2>
                 </div>
                 <div class="flex items-center gap-3">
-                    <!-- 分軌超連結 -->
-                    <a href="https://studio.moises.ai/player2/1fe43f30-e852-4213-a59a-9ffc762a1bb7/?context=spliter" 
-                       target="_blank" 
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
-                        </svg>
-                        開啟 Moises 分軌
-                    </a>
-                    <!-- 重設按鈕 -->
-                    <button onclick="resetSong('JADE-Elephant')" 
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
-                        </svg>
-                        重設
-                    </button>
-                </div>
-            </div>
-            
-            <!-- 影片嵌入 -->
-            <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
-                <iframe 
-                    class="w-full h-full" 
-                    src="https://www.youtube.com/embed/kbX4fNdilnQ" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen
-                ></iframe>
-            </div>
-
-            <!-- 歌曲組成拖曳區 -->
-            <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-bold text-slate-200">分軌樂器清單</h3>
-                    <p class="text-xs text-slate-500">點擊或拖曳標籤進行分類</p>
-                </div>
-                
-                <!-- 可拖曳的項目清單 -->
-                <div id="JADE-Elephant-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
-                    <div draggable="true" id="JADE-Elephant-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (人聲)</div>
-                    <div draggable="true" id="JADE-Elephant-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG1 (電吉他1)</div>
-                    <div draggable="true" id="JADE-Elephant-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG2 (電吉他2)</div>
-                    <div draggable="true" id="JADE-Elephant-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 shadow-[0_0_12px_rgba(234,179,8,0.05)] hover:bg-yellow-500/20">AG (木吉他)</div>
-                    <div draggable="true" id="JADE-Elephant-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">B (貝斯)</div>
-                    <div draggable="true" id="JADE-Elephant-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">D (爵士鼓)</div>
-                    <div draggable="true" id="JADE-Elephant-item-7" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Synth (合成器)</div>
-                </div>
-                
-                <!-- 拖曳目標區（編配角色） -->
-                <div class="space-y-4">
-                    <div id="JADE-Elephant-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
-                    </div>
-                    <div id="JADE-Elephant-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
-                    </div>
-                    <div id="JADE-Elephant-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
-                    </div>
-                    <div id="JADE-Elephant-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
-                    </div>
-                    <div id="JADE-Elephant-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
-                    </div>
-                </div>
-
-                <!-- 參考解析按鈕與區塊 -->
-                <div class="mt-6">
-                    <button onclick="toggleAnswers('answers-jade')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
-                        顯示/隱藏 JADE - Elephant 參考編配答案與解析
-                    </button>
-                    <div id="answers-jade" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
-                        <p><strong class="text-slate-200">【參考答案說明】</strong></p>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li><strong class="text-rose-400">lead</strong>: V (人聲是絕對核心)，EG2 (主奏吉他在吉他 Solo 及副歌前大段的主旋律彈奏中也扮演 Lead 角色)。</li>
-                            <li><strong class="text-amber-400">rhythm</strong>: EG1 (電吉他1刷扣與分解和弦)、AG (木吉他做為基底的木吉他刷弦推進節奏)。</li>
-                            <li><strong class="text-sky-400">foundation</strong>: B (貝斯) 與 D (爵士鼓) 組成強烈的油漬搖滾大底，支撐整首歌骨架。</li>
-                            <li><strong class="text-emerald-400">fill</strong>: EG2 (許多電吉他過門 Licks)、Synth (合成器一些點綴音效)。</li>
-                            <li><strong class="text-violet-400">pad</strong>: Synth (在 Verse 及 Chorus 中長音鋪底，堆疊空間氛圍)。</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 歌曲 2: 盧廣仲 - 再見勾勾 區塊 -->
-        <section class="mb-16 border-b border-slate-800 pb-12">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #2</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white">盧廣仲 - 再見勾勾</h2>
-                </div>
-                <div class="flex items-center gap-3">
-                    <!-- 分軌超連結 -->
-                    <a href="https://studio.moises.ai/player2/d8eee944-ba1d-41f9-a025-4c6ab5f47364/?context=splitter" 
-                       target="_blank" 
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
-                        </svg>
-                        開啟 Moises 分軌
-                    </a>
-                    <!-- 重設按鈕 -->
-                    <button onclick="resetSong('Crowd-Lu')" 
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
-                        </svg>
-                        重設
-                    </button>
-                </div>
-            </div>
-            
-            <!-- 影片嵌入 -->
-            <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
-                <iframe 
-                    class="w-full h-full" 
-                    src="https://www.youtube.com/embed/58EaveQ5Xig" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen
-                ></iframe>
-            </div>
-
-            <!-- 歌曲組成拖曳區 -->
-            <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-bold text-slate-200">分軌樂器清單</h3>
-                    <p class="text-xs text-slate-500">點擊或拖曳標籤進行分類</p>
-                </div>
-                
-                <!-- 可拖曳的項目清單 -->
-                <div id="Crowd-Lu-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
-                    <div draggable="true" id="Crowd-Lu-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (人聲)</div>
-                    <div draggable="true" id="Crowd-Lu-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG1 (電吉他1)</div>
-                    <div draggable="true" id="Crowd-Lu-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG2 (電吉他2)</div>
-                    <div draggable="true" id="Crowd-Lu-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 shadow-[0_0_12px_rgba(234,179,8,0.05)] hover:bg-yellow-500/20">AG (木吉他)</div>
-                    <div draggable="true" id="Crowd-Lu-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">B (貝斯)</div>
-                    <div draggable="true" id="Crowd-Lu-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">D (爵士鼓)</div>
-                    <div draggable="true" id="Crowd-Lu-item-7" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Synth (合成管樂/鍵盤)</div>
-                </div>
-                
-                <!-- 拖曳目標區（編配角色） -->
-                <div class="space-y-4">
-                    <div id="Crowd-Lu-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
-                    </div>
-                    <div id="Crowd-Lu-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
-                    </div>
-                    <div id="Crowd-Lu-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
-                    </div>
-                    <div id="Crowd-Lu-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
-                    </div>
-                    <div id="Crowd-Lu-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
-                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
-                    </div>
-                </div>
-
-                <!-- 參考解析按鈕與區塊 -->
-                <div class="mt-6">
-                    <button onclick="toggleAnswers('answers-crowd')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
-                        顯示/隱藏 盧廣仲 - 再見勾勾 參考編配答案與解析
-                    </button>
-                    <div id="answers-crowd" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
-                        <p><strong class="text-slate-200">【參考答案說明】</strong></p>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li><strong class="text-rose-400">lead</strong>: V (盧廣仲標誌性的高亢唱腔)，Synth (合成器模仿的管樂團 Brass 旋律線在間奏、副歌極具 Lead 主導性)。</li>
-                            <li><strong class="text-amber-400">rhythm</strong>: EG1 (充滿 Funky 的切分音電吉他節奏刷弦)，AG (木吉他在背景加強民謠和弦行進)。</li>
-                            <li><strong class="text-sky-400">foundation</strong>: B (極度動態的 Slap Bass 貝斯彈奏) 與 D (Disco 輕快舞曲大鼓與鈸節奏)，這首歌的律動核心！</li>
-                            <li><strong class="text-emerald-400">fill</strong>: EG2 (吉他的一些滑音裝飾與反拍小過門)，Synth (管樂點綴的快速短句)。</li>
-                            <li><strong class="text-violet-400">pad</strong>: Synth (間奏或背景中溫暖的鍵盤風琴音色鋪底)。</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 歌曲 3: ØZI - FINAL FINAL FINAL 區塊 -->
-        <section class="mb-6">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #3</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white">ØZI - FINAL FINAL FINAL (feat. The Crane, Gummy B)</h2>
-                </div>
-                <div class="flex items-center gap-3">
-                    <!-- 分軌超連結 (無專屬分軌時鏈接至 Moises 官網) -->
+                    <!-- 分軌超連結 (引導至 Moises 官網) -->
                     <a href="https://studio.moises.ai/" 
                        target="_blank" 
                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
                         </svg>
-                        自行上傳 Moises 分軌
+                        上傳音檔至 Moises 分軌
                     </a>
                     <!-- 重設按鈕 -->
-                    <button onclick="resetSong('OZI-Final')" 
+                    <button onclick="resetSong('PMC-Cancer')" 
                             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
@@ -269,7 +79,7 @@
             <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
                 <iframe 
                     class="w-full h-full" 
-                    src="https://www.youtube.com/embed/KxJEDUUDpG8" 
+                    src="https://www.youtube.com/embed/FmIQo1zUKPY" 
                     frameborder="0" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                     allowfullscreen
@@ -284,47 +94,331 @@
                 </div>
                 
                 <!-- 可拖曳的項目清單 -->
-                <div id="OZI-Final-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
-                    <div draggable="true" id="OZI-Final-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (三人口白人聲)</div>
-                    <div draggable="true" id="OZI-Final-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG (電吉他乾音和弦)</div>
-                    <div draggable="true" id="OZI-Final-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">B (808 / 合成貝斯)</div>
-                    <div draggable="true" id="OZI-Final-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">D (Hip-hop 節奏/鼓組)</div>
-                    <div draggable="true" id="OZI-Final-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Synth (復古鍵盤音色/Synth)</div>
-                    <div draggable="true" id="OZI-Final-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 shadow-[0_0_12px_rgba(217,70,239,0.05)] hover:bg-fuchsia-500/20">Sample (吟唱咒語取樣)</div>
+                <div id="PMC-Cancer-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
+                    <div draggable="true" id="PMC-Cancer-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (人聲)</div>
+                    <div draggable="true" id="PMC-Cancer-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG1 (節奏電吉他)</div>
+                    <div draggable="true" id="PMC-Cancer-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG2 (主奏電吉他)</div>
+                    <div draggable="true" id="PMC-Cancer-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">Bass (貝斯)</div>
+                    <div draggable="true" id="PMC-Cancer-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">Drums (爵士鼓)</div>
+                    <div draggable="true" id="PMC-Cancer-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Synth (合成器/鍵盤)</div>
+                    <div draggable="true" id="PMC-Cancer-item-7" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 shadow-[0_0_12px_rgba(217,70,239,0.05)] hover:bg-fuchsia-500/20">Trumpet (小號)</div>
                 </div>
                 
                 <!-- 拖曳目標區（編配角色） -->
                 <div class="space-y-4">
-                    <div id="OZI-Final-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                    <div id="PMC-Cancer-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
                         <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
                     </div>
-                    <div id="OZI-Final-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                    <div id="PMC-Cancer-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
                         <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
                     </div>
-                    <div id="OZI-Final-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                    <div id="PMC-Cancer-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
                         <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
                     </div>
-                    <div id="OZI-Final-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                    <div id="PMC-Cancer-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
                         <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
                     </div>
-                    <div id="OZI-Final-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                    <div id="PMC-Cancer-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
                         <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
                     </div>
                 </div>
 
                 <!-- 參考解析按鈕與區塊 -->
                 <div class="mt-6">
-                    <button onclick="toggleAnswers('answers-ozi')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
-                        顯示/隱藏 ØZI - FINAL FINAL FINAL 參考編配答案與解析
+                    <button onclick="toggleAnswers('answers-cancer')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
+                        顯示/隱藏 附中樂研23屆 - 癌 參考編配答案與解析
                     </button>
-                    <div id="answers-ozi" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
+                    <div id="answers-cancer" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
                         <p><strong class="text-slate-200">【參考答案說明】</strong></p>
                         <ul class="list-disc pl-4 space-y-1">
-                            <li><strong class="text-rose-400">lead</strong>: V (ØZI, The Crane, Gummy B 三人的饒唱與口白是旋律主角)。</li>
-                            <li><strong class="text-amber-400">rhythm</strong>: EG (全曲骨幹的乾音電吉他 Loop，貫穿整首歌的節奏)。</li>
-                            <li><strong class="text-sky-400">foundation</strong>: B (極低頻的 808/Synth Bass) 與 D (Lo-fi 嘻哈電子鼓節奏)，構築了 R&B 的搖擺根基。</li>
-                            <li><strong class="text-emerald-400">fill</strong>: Sample (副歌或銜接段落隨機出現的「吟唱咒語取樣」做為勾耳的點綴/Hook)。</li>
-                            <li><strong class="text-violet-400">pad</strong>: Synth (在副歌與橋段堆疊鋪墊的 Lofi 復古合成器長音，增添空間厚度)。</li>
+                            <li><strong class="text-rose-400">lead</strong>: V (人聲為絕對旋律主角)，Trumpet (間奏小號主旋律極具色彩)，EG2 (負責主奏吉他 Solo 與旋律線)。</li>
+                            <li><strong class="text-amber-400">rhythm</strong>: EG1 (電吉他刷弦節奏與分解和弦)、Drums (提供基本律動與推進力)。</li>
+                            <li><strong class="text-sky-400">foundation</strong>: Bass (貝斯低音基底) 與 Drums (爵士鼓的大鼓和小鼓擊點)。</li>
+                            <li><strong class="text-emerald-400">fill</strong>: Trumpet (部分橋段的小號點綴吹奏)、EG2 (樂句間的吉他過門裝飾)。</li>
+                            <li><strong class="text-violet-400">pad</strong>: Synth (副歌或間奏的合成器背景長音鋪底)。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 歌曲 2: 藤井風 - Matsuri 區塊 -->
+        <section class="mb-16 border-b border-slate-800 pb-12">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #2</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">藤井風 (Fujii Kaze) - Matsuri (まつり)</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- 分軌超連結 -->
+                    <a href="https://studio.moises.ai/" 
+                       target="_blank" 
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                        上傳音檔至 Moises 分軌
+                    </a>
+                    <!-- 重設按鈕 -->
+                    <button onclick="resetSong('Kaze-Matsuri')" 
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
+                        </svg>
+                        重設
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 影片嵌入 -->
+            <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
+                <iframe 
+                    class="w-full h-full" 
+                    src="https://www.youtube.com/embed/NwOvu-j_WjY" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                ></iframe>
+            </div>
+
+            <!-- 歌曲組成拖曳區 -->
+            <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-200">分軌樂器清單</h3>
+                    <p class="text-xs text-slate-500">點擊或拖曳標籤進行分類</p>
+                </div>
+                
+                <!-- 可拖曳的項目清單 -->
+                <div id="Kaze-Matsuri-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
+                    <div draggable="true" id="Kaze-Matsuri-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (人聲)</div>
+                    <div draggable="true" id="Kaze-Matsuri-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">Synth Flute (合成篠笛)</div>
+                    <div draggable="true" id="Kaze-Matsuri-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">Synth Brass (合成管樂)</div>
+                    <div draggable="true" id="Kaze-Matsuri-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">Taiko (太鼓/打擊樂)</div>
+                    <div draggable="true" id="Kaze-Matsuri-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 shadow-[0_0_12px_rgba(217,70,239,0.05)] hover:bg-fuchsia-500/20">Claps (拍手聲)</div>
+                    <div draggable="true" id="Kaze-Matsuri-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">Bass (低音合成貝斯)</div>
+                    <div draggable="true" id="Kaze-Matsuri-item-7" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Keys (鋼琴/鍵盤)</div>
+                </div>
+                
+                <!-- 拖曳目標區（編配角色） -->
+                <div class="space-y-4">
+                    <div id="Kaze-Matsuri-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
+                    </div>
+                    <div id="Kaze-Matsuri-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
+                    </div>
+                    <div id="Kaze-Matsuri-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
+                    </div>
+                    <div id="Kaze-Matsuri-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
+                    </div>
+                    <div id="Kaze-Matsuri-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
+                    </div>
+                </div>
+
+                <!-- 參考解析按鈕與區塊 -->
+                <div class="mt-6">
+                    <button onclick="toggleAnswers('answers-matsuri')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
+                        顯示/隱藏 藤井風 - Matsuri 參考編配答案與解析
+                    </button>
+                    <div id="answers-matsuri" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
+                        <p><strong class="text-slate-200">【參考答案說明】</strong></p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong class="text-rose-400">lead</strong>: V (藤井風的主唱旋律)，Synth Flute (極具特色的日本篠笛合成音色，主導間奏與前奏主旋律)。</li>
+                            <li><strong class="text-amber-400">rhythm</strong>: Taiko (太鼓的打擊律動)、Claps (貫穿副歌的拍手節奏，起推進作用)。</li>
+                            <li><strong class="text-sky-400">foundation</strong>: Bass (動態的合成低音貝斯) 與 Taiko (太鼓低音鼓點，支撐整首歌骨架)。</li>
+                            <li><strong class="text-emerald-400">fill</strong>: Synth Brass (管樂在段落間的過門與對位點綴)、Claps (特殊過門處的密集拍手聲)。</li>
+                            <li><strong class="text-violet-400">pad</strong>: Keys (鋼琴與電鋼琴的和弦長音鋪底)、Synth Pad (渲染背景的空間氛圍音效)。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 歌曲 3: 胡凱兒 - 突然醒來的某個下午 區塊 -->
+        <section class="mb-16 border-b border-slate-800 pb-12">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #3</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Who Cares 胡凱兒 - 突然醒來的某個下午</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- 分軌超連結 -->
+                    <a href="https://studio.moises.ai/" 
+                       target="_blank" 
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                        上傳音檔至 Moises 分軌
+                    </a>
+                    <!-- 重設按鈕 -->
+                    <button onclick="resetSong('WhoCares-Afternoon')" 
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
+                        </svg>
+                        重設
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 影片嵌入 -->
+            <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
+                <iframe 
+                    class="w-full h-full" 
+                    src="https://www.youtube.com/embed/widpO5Quqhk" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                ></iframe>
+            </div>
+
+            <!-- 歌曲組成拖曳區 -->
+            <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-200">分軌樂器清單</h3>
+                    <p class="text-xs text-slate-500">點擊或拖曳標籤進行分類</p>
+                </div>
+                
+                <!-- 可拖曳的項目清單 -->
+                <div id="WhoCares-Afternoon-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
+                    <div draggable="true" id="WhoCares-Afternoon-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (人聲)</div>
+                    <div draggable="true" id="WhoCares-Afternoon-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG1 (電吉他1-刷扣)</div>
+                    <div draggable="true" id="WhoCares-Afternoon-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG2 (電吉他2-主奏)</div>
+                    <div draggable="true" id="WhoCares-Afternoon-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 shadow-[0_0_12px_rgba(234,179,8,0.05)] hover:bg-yellow-500/20">AG (木吉他-伴奏)</div>
+                    <div draggable="true" id="WhoCares-Afternoon-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">Bass (貝斯)</div>
+                    <div draggable="true" id="WhoCares-Afternoon-item-6" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">Drums (爵士鼓)</div>
+                    <div draggable="true" id="WhoCares-Afternoon-item-7" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-[0_0_12px_rgba(139,92,246,0.05)] hover:bg-violet-500/20">Piano (鋼琴/鍵盤)</div>
+                </div>
+                
+                <!-- 拖曳目標區（編配角色） -->
+                <div class="space-y-4">
+                    <div id="WhoCares-Afternoon-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
+                    </div>
+                    <div id="WhoCares-Afternoon-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
+                    </div>
+                    <div id="WhoCares-Afternoon-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
+                    </div>
+                    <div id="WhoCares-Afternoon-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
+                    </div>
+                    <div id="WhoCares-Afternoon-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
+                    </div>
+                </div>
+
+                <!-- 參考解析按鈕與區塊 -->
+                <div class="mt-6">
+                    <button onclick="toggleAnswers('answers-afternoon')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
+                        顯示/隱藏 Who Cares 胡凱兒 - 突然醒來的某個下午 參考編配答案與解析
+                    </button>
+                    <div id="answers-afternoon" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
+                        <p><strong class="text-slate-200">【參考答案說明】</strong></p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong class="text-rose-400">lead</strong>: V (主唱高亢的情感表達)，EG2 (負責間奏與副歌後半段的電吉他獨奏與旋律線)。</li>
+                            <li><strong class="text-amber-400">rhythm</strong>: EG1 (電吉他的強烈節奏刷弦)、AG (木吉他在主歌溫暖的節奏鋪底)、Drums (基本的直拍前進律動)。</li>
+                            <li><strong class="text-sky-400">foundation</strong>: Bass (厚實穩定的低音貝斯) 與 Drums (爵士鼓大鼓/小鼓基礎結構)。</li>
+                            <li><strong class="text-emerald-400">fill</strong>: EG2 (吉他的一些裝飾性滑音與單音點綴)、Piano (在段落轉換時的鋼琴高音過門琶音)。</li>
+                            <li><strong class="text-violet-400">pad</strong>: Piano (全曲溫暖的和弦鋪底與空間渲染)。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 歌曲 4: 上山 - 得到平靜 區塊 -->
+        <section class="mb-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Song #4</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">上山 (Over The Top) - 得到平靜 (Inner Peace)</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- 分軌超連結 -->
+                    <a href="https://studio.moises.ai/" 
+                       target="_blank" 
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                        上傳音檔至 Moises 分軌
+                    </a>
+                    <!-- 重設按鈕 -->
+                    <button onclick="resetSong('OTT-InnerPeace')" 
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-800 hover:border-rose-500/30 bg-slate-950/40 hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path>
+                        </svg>
+                        重設
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 影片嵌入 -->
+            <div class="aspect-video w-full overflow-hidden rounded-2xl shadow-2xl border border-slate-800 bg-slate-950 mb-8">
+                <iframe 
+                    class="w-full h-full" 
+                    src="https://www.youtube.com/embed/Z9IrTxDX458" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                ></iframe>
+            </div>
+
+            <!-- 歌曲組成拖曳區 -->
+            <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-200">分軌樂器清單</h3>
+                    <p class="text-xs text-slate-500">點擊或拖曳標籤進行分類</p>
+                </div>
+                
+                <!-- 可拖曳的項目清單 -->
+                <div id="OTT-InnerPeace-items" class="drop-zone flex flex-wrap justify-center gap-2.5 mb-8 p-4 border border-dashed border-slate-800 rounded-xl bg-slate-950/60 min-h-[68px]">
+                    <div draggable="true" id="OTT-InnerPeace-item-1" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-[0_0_12px_rgba(244,63,94,0.05)] hover:bg-rose-500/20">V (雙主唱人聲)</div>
+                    <div draggable="true" id="OTT-InnerPeace-item-2" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG1 (節奏電吉他)</div>
+                    <div draggable="true" id="OTT-InnerPeace-item-3" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-[0_0_12px_rgba(245,158,11,0.05)] hover:bg-amber-500/20">EG2 (後搖空間吉他/主奏)</div>
+                    <div draggable="true" id="OTT-InnerPeace-item-4" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_12px_rgba(14,165,233,0.05)] hover:bg-sky-500/20">Bass (貝斯)</div>
+                    <div draggable="true" id="OTT-InnerPeace-item-5" class="draggable-item px-4 py-2 rounded-full cursor-grab active:cursor-grabbing font-bold text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-[0_0_12px_rgba(16,185,129,0.05)] hover:bg-emerald-500/20">Drums (爵士鼓)</div>
+                </div>
+                
+                <!-- 拖曳目標區（編配角色） -->
+                <div class="space-y-4">
+                    <div id="OTT-InnerPeace-tier-lead" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">lead (主奏/主旋律)</span>
+                    </div>
+                    <div id="OTT-InnerPeace-tier-rhythm" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">rhythm (節奏推進)</span>
+                    </div>
+                    <div id="OTT-InnerPeace-tier-foundation" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">foundation (基底/節奏骨架)</span>
+                    </div>
+                    <div id="OTT-InnerPeace-tier-fill" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">fill (樂句過門/點綴)</span>
+                    </div>
+                    <div id="OTT-InnerPeace-tier-pad" class="drop-zone bg-slate-900/40 hover:bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex items-center flex-wrap gap-2 min-h-[64px] transition-all">
+                        <span class="font-bold text-indigo-400 text-sm tracking-wider uppercase mr-3 select-none">pad (和弦鋪墊/空間感)</span>
+                    </div>
+                </div>
+
+                <!-- 參考解析按鈕與區塊 -->
+                <div class="mt-6">
+                    <button onclick="toggleAnswers('answers-innerpeace')" class="text-xs font-semibold text-slate-400 hover:text-white transition-all underline">
+                        顯示/隱藏 上山 (Over The Top) - 得到平靜 參考編配答案與解析
+                    </button>
+                    <div id="answers-innerpeace" class="hidden mt-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-2">
+                        <p><strong class="text-slate-200">【參考答案說明】</strong></p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong class="text-rose-400">lead</strong>: V (雙主唱交替唱腔的主旋律)，EG2 (在後搖滾純樂器樂段，電吉他彈奏的高音 Lead 旋律非常搶耳)。</li>
+                            <li><strong class="text-amber-400">rhythm</strong>: EG1 (Emo Punk 具顆粒感且強勁的節奏刷弦)、Drums (推動歌曲情緒高潮的鼓點前進)。</li>
+                            <li><strong class="text-sky-400">foundation</strong>: Bass (厚重的貝斯低頻根音) 與 Drums (爵士鼓構成的強力大鼓小鼓底座)。</li>
+                            <li><strong class="text-emerald-400">fill</strong>: EG2 (樂句交替處點綴的高音旋律)、Drums (鼓組在段落轉換時的大量過門 Fill-in)。</li>
+                            <li><strong class="text-violet-400">pad</strong>: EG2 (利用大量 Delay 和 Reverb 效果器堆疊出的吉他空間氛圍鋪底，類似 Ambient Pad)。</li>
                         </ul>
                     </div>
                 </div>
@@ -344,7 +438,12 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             // 獲取所有初始樂器清單容器的 ID
-            const listContainers = ['JADE-Elephant-items', 'Crowd-Lu-items', 'OZI-Final-items'];
+            const listContainers = [
+                'PMC-Cancer-items', 
+                'Kaze-Matsuri-items', 
+                'WhoCares-Afternoon-items',
+                'OTT-InnerPeace-items'
+            ];
             
             listContainers.forEach(containerId => {
                 const container = document.getElementById(containerId);
